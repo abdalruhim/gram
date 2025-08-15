@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العبقري - تعلم البرمجة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="العبقري">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM3NC4zNTY5IDQ4IDU2LjU2ODUgNjUuNzg4NCA1Ni41Njg1IDg3LjQzMTVWMTA0LjU2OEM1Ni41Njg1IDEyNi4yMTIgNzQuMzU2OSAxNDQgOTYgMTQ0QzExNy42NDMgMTQ0IDEzNS40MzEgMTI2LjIxMiAxMzUuNDMxIDEwNC41NjhWODcuNDMxNUMxMzUuNDMxIDY1Ljc4ODQgMTE3LjY0MyA0OCA5NiA0OFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04My4yIDEyMFY3MkgxMDguOFYxMjBIODMuMloiIGZpbGw9IiM2NjdlZWEiLz4KPHN2ZyBpZD0icGFpbnQwX2xpbmVhcl8xXzEiIHg9IjAiIHk9IjAiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --text-color: #ffffff;
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --border-color: #0f3460;
+            --success-color: #4ade80;
+            --error-color: #f87171;
+            --warning-color: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #16213e;
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* مكون البطاقة الرئيسية */
+        .main-card {
+            width: 100%;
+            background: rgba(22, 33, 62, 0.95);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        /* تأثير الخلفية المتحركة */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            top: 10%;
+            right: 10%;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(-45deg, var(--secondary-color), var(--primary-color));
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+            bottom: 10%;
+            left: 10%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* رأس التطبيق */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.03)" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .app-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* نماذج الدخول والتسجيل */
+        .form-container {
+            padding: 40px 30px;
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .password-group {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-link {
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .form-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* الصفحة الرئيسية */
+        .main-app {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .top-header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 12px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .app-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* محتوى الصفحات */
+        .page-content {
+            padding: 30px 20px;
+            min-height: 400px;
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+            margin-bottom: 45px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* بطاقات المحتوى */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .content-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .content-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-card h3 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-card p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* صفحة الملف الشخصي */
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .profile-avatar::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(22, 33, 62, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            display: none;
+            z-index: 1000;
+        }
+
+        .bottom-nav.active {
+            display: block;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-item:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--error-color);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .social-btn.whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .social-btn.facebook {
+            background: #1877f2;
+            color: white;
+        }
+
+        .social-btn.twitter {
+            background: #1da1f2;
+            color: white;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* التنبيهات */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 3000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            min-width: 250px;
+        }
+
+        .alert.show {
+            transform: translateX(0);
+        }
+
+        .alert.success {
+            background: var(--success-color);
+        }
+
+        .alert.error {
+            background: var(--error-color);
+        }
+
+        .alert.warning {
+            background: var(--warning-color);
+        }
+
+        /* شاشة التحميل */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* تحسينات للأجهزة المحمولة */
+        @media (max-width: 768px) {
+            /*.main-card {
+                margin: 10px;
+                border-radius: 20px;*/
+            }
+
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .modal-content {
+                margin: 20px;
+                padding: 25px;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .slide-up {
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bounce {
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* حالة عدم وجود محتوى */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.6;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">جاري التحميل...</div>
+    </div>
+
+    <!-- البطاقة الرئيسية -->
+    <div class="main-card" id="mainCard">
+        <!-- رأس التطبيق -->
+       <!-- <div class="app-header">
+            <div class="app-logo">
+                <i class="fas fa-code"></i>
+            </div>
+            <h1 class="app-title">منصة العبقري</h1>
+            <p class="app-subtitle">تعلم البرمجة بذكاء</p>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div class="form-container active" id="loginForm">
+            <h2 style="text-align: center; margin-bottom: 30px; font-weight: 600;">مرحباً بك مرة أخرى</h2>
+
+            <div class="form-group">
+                <input type="text" class="form-input" id="loginUsername" placeholder="اسم المستخدم" required>
+            </div>
+
+            <div class="form-group password-group">
+                <input type="password" class="form-input" id="loginPassword" placeholder="كلمة المرور" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+
+            <button class="submit-btn" onclick="login()">
+                <i class="fas fa-sign-in-alt" style="margin-left: 8px;"></i>
+                تسجيل الدخول
+            </button>
+
+            <div class="form-footer">
+                ليس لديك حساب؟
+                <span class="form-link" onclick="showSignup()">إنشاء حساب جديد</span>
+            </div>
+        </div>
+
+        <!-- نموذج إنشاء الحساب -->
+        <div class="form-container" id="signupForm">
+            <h2 style="text-align: center; margin-bottom: 30px; font-weight: 600;">إنشاء حساب جديد</h2>
+
+            <div class="form-group">
+                <input type="text" class="form-input" id="signupUsername" placeholder="اسم المستخدم" required>
+            </div>
+
+            <div class="form-group">
+                <input type="number" class="form-input" id="signupAge" placeholder="العمر" required min="13" max="100">
+            </div>
+
+            <div class="form-group password-group">
+                <input type="password" class="form-input" id="signupPassword" placeholder="كلمة المرور" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+
+            <button class="submit-btn" onclick="signup()">
+                <i class="fas fa-user-plus" style="margin-left: 8px;"></i>
+                إنشاء الحساب
+            </button>
+
+            <div class="form-footer">
+                لديك حساب بالفعل؟
+                <span class="form-link" onclick="showLogin()">تسجيل الدخول</span>
+            </div>
+        </div>
+
+        <!-- التطبيق الرئيسي -->
+        <div class="main-app" id="mainApp">
+            <!-- الرأس العلوي -->
+            <div class="top-header">
+                <button class="header-btn" onclick="openShareModal()">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+                <div class="app-name">العبقري</div>
+                <button class="header-btn" onclick="showNotifications()">
+                    <i class="fas fa-bell"></i>
+                </button>
+            </div>
+
+            <!-- الصفحة الرئيسية -->
+            <div class="page-content active" id="homePage">
+                <h2 style="margin-bottom: 20px; text-align: center;">مرحباً، <span id="displayUsername"></span>!</h2>
+
+                <div class="content-grid">
+                    <div class="content-card" onclick="showPage('courses')">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>الدورات</h3>
+                        <p>تعلم البرمجة</p>
+                    </div>
+                    <div class="content-card" onclick="showPage('books')">
+                        <i class="fas fa-book"></i>
+                        <h3>الكتب</h3>
+                        <p>مراجع مفيدة</p>
+                    </div>
+                    <div class="content-card" onclick="showPage('videos')">
+                        <i class="fas fa-play-circle"></i>
+                        <h3>الفيديوهات</h3>
+                        <p>شروحات مرئية</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fas fa-code"></i>
+                        <h3>التحديات</h3>
+                        <p>اختبر مهاراتك</p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 20px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">
+                        <i class="fas fa-chart-line" style="margin-left: 8px;"></i>
+                        إحصائياتك
+                    </h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">دروس مكتملة</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">معدل الإنجاز</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">ساعات التعلم</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الدورات -->
+            <div class="page-content" id="coursesPage">
+                <h2 style="margin-bottom: 20px;">
+                    <i class="fas fa-graduation-cap" style="margin-left: 10px; color: var(--primary-color);"></i>
+                    الدورات التعليمية
+                </h2>
+
+                <div class="content-grid">
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fab fa-react" style="color: #61dafb;"></i>
+                        <h3>React.js</h3>
+                        <p>مكتبة واجهات حديثة</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fab fa-vuejs" style="color: #4fc08d;"></i>
+                        <h3>Vue.js</h3>
+                        <p>إطار عمل تفاعلي</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fab fa-js-square" style="color: #f7df1e;"></i>
+                        <h3>JavaScript</h3>
+                        <p>أساسيات البرمجة</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fab fa-python" style="color: #3776ab;"></i>
+                        <h3>Python</h3>
+                        <p>البرمجة بلغة بايثون</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الكتب -->
+            <div class="page-content" id="booksPage">
+                <h2 style="margin-bottom: 20px;">
+                    <i class="fas fa-book" style="margin-left: 10px; color: var(--primary-color);"></i>
+                    مكتبة الكتب
+                </h2>
+
+                <div class="content-grid">
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fas fa-file-code"></i>
+                        <h3>HTML & CSS</h3>
+                        <p>أساسيات التصميم</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fas fa-database"></i>
+                        <h3>قواعد البيانات</h3>
+                        <p>SQL و NoSQL</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>تطوير التطبيقات</h3>
+                        <p>React Native</p>
+                    </div>
+                    <div class="content-card" onclick="showComingSoon()">
+                        <i class="fas fa-server"></i>
+                        <h3>Backend</h3>
+                        <p>Node.js و APIs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الفيديوهات -->
+            <div class="page-content" id="videosPage">
+                <h2 style="margin-bottom: 20px;">
+                    <i class="fas fa-play-circle" style="margin-left: 10px; color: var(--primary-color);"></i>
+                    الفيديوهات التعليمية
+                </h2>
+
+                <div class="empty-state">
+                    <i class="fas fa-video"></i>
+                    <h3>قريباً جداً!</h3>
+                    <p>سنضيف مجموعة رائعة من الفيديوهات التعليمية</p>
+                </div>
+            </div>
+
+            <!-- صفحة الإشعارات -->
+            <div class="page-content" id="notificationsPage">
+                <h2 style="margin-bottom: 20px;">
+                    <i class="fas fa-bell" style="margin-left: 10px; color: var(--primary-color);"></i>
+                    الإشعارات
+                </h2>
+
+                <div class="empty-state">
+                    <i class="fas fa-bell-slash"></i>
+                    <h3>لا توجد إشعارات</h3>
+                    <p>ستظهر هنا جميع الإشعارات والتحديثات</p>
+                </div>
+            </div>
+
+            <!-- صفحة الملف الشخصي -->
+            <div class="page-content" id="profilePage">
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="profileUsername">اسم المستخدم</h2>
+                    <p style="opacity: 0.7; margin-bottom: 10px;">العمر: <span id="profileAge">0</span> سنة</p>
+                    <div style="display: inline-flex; align-items: center; background: rgba(76, 222, 128, 0.2); color: var(--success-color); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem;">
+                        <i class="fas fa-check-circle" style="margin-left: 5px;"></i>
+                        متفاعل
+                    </div>
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">
+                        <i class="fas fa-trophy" style="margin-left: 8px;"></i>
+                        الإنجازات
+                    </h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">شهادات</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">25</div>
+                            <div class="stat-label">نقاط</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">مستوى</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="sendFeedback()" style="margin-bottom: 15px;">
+                    <i class="fas fa-comment" style="margin-left: 8px;"></i>
+                    إرسال ملاحظات
+                </button>
+
+                <button class="submit-btn" onclick="logout()" style="background: linear-gradient(135deg, var(--error-color), #dc2626);">
+                    <i class="fas fa-sign-out-alt" style="margin-left: 8px;"></i>
+                    تسجيل الخروج
+                </button>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <h4 style="margin-bottom: 15px; color: var(--primary-color);">تابعنا على</h4>
+                    <div class="social-buttons">
+                        <button class="social-btn whatsapp" onclick="openWhatsApp()">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="social-btn facebook" onclick="openFacebook()">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="social-btn twitter" onclick="openTwitter()">
+                            <i class="fab fa-youtube"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- التنقل السفلي -->
+    <div class="bottom-nav" id="bottomNav">
+        <div class="nav-container">
+            <button class="nav-item active" onclick="showPage('home')" data-page="home">
+                <i class="fas fa-home"></i>
+            </button>
+            <button class="nav-item" onclick="showPage('courses')" data-page="courses">
+                <i class="fas fa-graduation-cap"></i>
+            </button>
+            <button class="nav-item" onclick="showPage('books')" data-page="books">
+                <i class="fas fa-book"></i>
+            </button>
+            <button class="nav-item" onclick="showPage('videos')" data-page="videos">
+                <i class="fas fa-play-circle"></i>
+            </button>
+            <button class="nav-item" onclick="showPage('profile')" data-page="profile">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- مودال المشاركة -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeShareModal()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <h3 style="margin-bottom: 20px;">شارك التطبيق</h3>
+            <p style="opacity: 0.8; margin-bottom: 25px; font-size: 0.9rem;">
+                شارك منصة العبقري مع أصدقائك لتعلم البرمجة معاً
+            </p>
+
+            <div class="social-buttons">
+                <button class="social-btn whatsapp" onclick="shareToWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+                <button class="social-btn facebook" onclick="shareToFacebook()">
+                    <i class="fab fa-facebook"></i>
+                </button>
+                <button class="social-btn twitter" onclick="shareToTwitter()">
+                    <i class="fab fa-twitter"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تأكيد تسجيل الخروج -->
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 20px;">تأكيد تسجيل الخروج</h3>
+            <p style="opacity: 0.8; margin-bottom: 25px;">
+                هل أنت متأكد من رغبتك في تسجيل الخروج؟
+            </p>
+
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button class="submit-btn" onclick="confirmLogout()" style="background: var(--error-color); width: auto; padding: 12px 20px;">
+                    نعم، تسجيل الخروج
+                </button>
+                <button class="submit-btn" onclick="closeLogoutModal()" style="background: rgba(255, 255, 255, 0.1); width: auto; padding: 12px 20px;">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات التطبيق
+        let users = JSON.parse(localStorage.getItem('genius_users')) || [];
+        let currentUser = null;
+        let currentPage = 'home';
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                checkAuth();
+            }, 1500);
+        });
+
+        // فحص حالة المصادقة
+        function checkAuth() {
+            const savedUser = localStorage.getItem('genius_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainApp();
+            } else {
+                showLogin();
+            }
+        }
+
+        // عرض نموذج تسجيل الدخول
+        function showLogin() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('mainApp').classList.remove('active');
+            document.getElementById('bottomNav').classList.remove('active');
+        }
+
+        // عرض نموذج التسجيل
+        function showSignup() {
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('mainApp').classList.remove('active');
+            document.getElementById('bottomNav').classList.remove('active');
+        }
+
+        // عرض التطبيق الرئيسي
+        function showMainApp() {
+            document.getElementById('mainApp').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('bottomNav').classList.add('active');
+
+            if (currentUser) {
+                document.getElementById('displayUsername').textContent = currentUser.username;
+                document.getElementById('profileUsername').textContent = currentUser.username;
+                document.getElementById('profileAge').textContent = currentUser.age;
+            }
+        }
+
+        // تبديل رؤية كلمة المرور
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        // تسجيل الدخول
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!username || !password) {
+                showAlert('يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('genius_current_user', JSON.stringify(user));
+                showAlert('تم تسجيل الدخول بنجاح!', 'success');
+                setTimeout(() => {
+                    showMainApp();
+                    clearInputs();
+                }, 1000);
+            } else {
+                showAlert('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        // إنشاء حساب جديد
+        function signup() {
+            const username = document.getElementById('signupUsername').value.trim();
+            const age = parseInt(document.getElementById('signupAge').value);
+            const password = document.getElementById('signupPassword').value.trim();
+
+            if (!username || !age || !password) {
+                showAlert('يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+
+            if (age < 13 || age > 100) {
+                showAlert('العمر يجب أن يكون بين 13 و 100 سنة', 'error');
+                return;
+            }
+
+            if (username.length < 3) {
+                showAlert('اسم المستخدم يجب أن يكون 3 أحرف على الأقل', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                return;
+            }
+
+            const existingUser = users.find(u => u.username === username);
+            if (existingUser) {
+                showAlert('اسم المستخدم موجود مسبقاً', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                username,
+                age,
+                password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('genius_users', JSON.stringify(users));
+
+            showAlert('تم إنشاء الحساب بنجاح!', 'success');
+            setTimeout(() => {
+                showLogin();
+                clearInputs();
+            }, 1000);
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            document.getElementById('logoutModal').classList.add('active');
+        }
+
+        // تأكيد تسجيل الخروج
+        function confirmLogout() {
+            currentUser = null;
+            localStorage.removeItem('genius_current_user');
+            closeLogoutModal();
+            showAlert('تم تسجيل الخروج بنجاح', 'success');
+            setTimeout(() => {
+                showLogin();
+                clearInputs();
+            }, 1000);
+        }
+
+        // إغلاق مودال تسجيل الخروج
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.remove('active');
+        }
+
+        // عرض الصفحات المختلفة
+        function showPage(pageName) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // عرض الصفحة المطلوبة
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // تحديث التنقل السفلي
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            const activeNavItem = document.querySelector(`[data-page="${pageName}"]`);
+            if (activeNavItem) {
+                activeNavItem.classList.add('active');
+            }
+
+            currentPage = pageName;
+        }
+
+        // عرض الإشعارات
+        function showNotifications() {
+            showPage('notifications');
+        }
+
+        // فتح مودال المشاركة
+        function openShareModal() {
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        // إغلاق مودال المشاركة
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        // المشاركة على واتساب
+        function shareToWhatsApp() {
+            const text = 'انضم إلى منصة العبقري لتعلم البرمجة! 🚀 https://genius-platform.netlify.app';
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            closeShareModal();
+        }
+
+        // المشاركة على فيسبوك
+        function shareToFacebook() {
+            const url = 'https://genius-platform.netlify.app';
+            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+            window.open(facebookUrl, '_blank');
+            closeShareModal();
+        }
+
+        // المشاركة على تويتر
+        function shareToTwitter() {
+            const text = 'انضم إلى منصة العبقري لتعلم البرمجة! 🚀';
+            const url = 'https://genius-platform.netlify.app';
+            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+            window.open(twitterUrl, '_blank');
+            closeShareModal();
+        }
+
+        // إرسال ملاحظات
+        function sendFeedback() {
+            const feedback = prompt('شاركنا ملاحظاتك واقتراحاتك:');
+            if (feedback && feedback.trim()) {
+                const subject = encodeURIComponent('ملاحظات من منصة العبقري');
+                const body = encodeURIComponent(`ملاحظات من المستخدم: ${currentUser.username}\n\n${feedback}`);
+                const mailtoUrl = `mailto:contact@genius-platform.com?subject=${subject}&body=${body}`;
+                window.location.href = mailtoUrl;
+                showAlert('شكراً لك! تم إرسال ملاحظاتك', 'success');
+            }
+        }
+
+        // فتح رابط واتساب
+        function openWhatsApp() {
+            window.open('https://whatsapp.com/channel/0029Vak3hmr6mYPV7miWUg0H', '_blank');
+        }
+
+        // فتح رابط فيسبوك
+        function openFacebook() {
+            window.open('https://facebook.com/genius.programming.platform', '_blank');
+        }
+
+        // فتح رابط تويتر/يوتيوب
+        function openTwitter() {
+            window.open('https://youtube.com/@genius-programming', '_blank');
+        }
+
+        // عرض رسالة "قريباً"
+        function showComingSoon() {
+            showAlert('قريباً جداً! نعمل على إضافة هذه الميزة', 'warning');
+        }
+
+        // عرض التنبيهات
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" style="margin-left: 8px;"></i>
+                ${message}
+            `;
+
+            document.body.appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(alertDiv);
+                }, 300);
+            }, 3000);
+        }
+
+        // مسح الحقول
+        function clearInputs() {
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.value = '';
+            });
+        }
+
+        // تأثيرات إضافية عند الحركة
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('submit-btn')) {
+                e.target.classList.add('bounce');
+                setTimeout(() => {
+                    e.target.classList.remove('bounce');
+                }, 600);
+            }
+        });
+
+        // تحسين تجربة لوحة المفاتيح
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const activeForm = document.querySelector('.form-container.active');
+                if (activeForm) {
+                    const submitBtn = activeForm.querySelector('.submit-btn');
+                    if (submitBtn) {
+                        submitBtn.click();
+                    }
+                }
+            }
+        });
+
+        // حفظ حالة التطبيق عند الإغلاق
+        window.addEventListener('beforeunload', function() {
+            if (currentUser) {
+                localStorage.setItem('genius_current_page', currentPage);
+            }
+        });
+
+        // استعادة حالة التطبيق عند التحميل
+        function restoreAppState() {
+            const savedPage = localStorage.getItem('genius_current_page');
+            if (savedPage && currentUser) {
+                showPage(savedPage);
+            }
+        }
+
+        // تطبيق حالة التطبيق بعد تحميل التطبيق الرئيسي
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(restoreAppState, 2000);
+        });
+
+        // تسجيل Service Worker للتطبيق ليعمل offline
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(function(registration) {
+                        console.log('Service Worker registered successfully:', registration.scope);
+
+                        // تحقق من وجود تحديثات
+                        registration.addEventListener('updatefound', function() {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', function() {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    showAlert('تحديث جديد متاح! سيتم تطبيقه عند إعادة تحميل التطبيق', 'warning');
+                                }
+                            });
+                        });
+                    })
+                    .catch(function(error) {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // إضافة إمكانية تثبيت التطبيق كـ PWA
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', function(e) {
+            console.log('PWA install prompt available');
+            e.preventDefault();
+            deferredPrompt = e;
+
+            // إظهار زر التثبيت إذا لم يكن التطبيق مثبت
+            if (!window.matchMedia('(display-mode: standalone)').matches) {
+                setTimeout(() => {
+                    showInstallPrompt();
+                }, 3000);
+            }
+        });
+
+        // دالة إظهار تحفيز التثبيت
+        function showInstallPrompt() {
+            const installBanner = document.createElement('div');
+            installBanner.innerHTML = `
+                <div style="position: fixed; bottom: 80px; left: 20px; right: 20px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 15px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 2000; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <strong>ثبت التطبيق</strong>
+                        <p style="margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9;">للوصول السريع والاستخدام بدون إنترنت</p>
+                    </div>
+                    <div>
+                        <button onclick="installPWA()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 16px; border-radius: 8px; margin-left: 10px; cursor: pointer;">تثبيت</button>
+                        <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; color: white; padding: 8px; cursor: pointer; font-size: 1.2rem;">×</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(installBanner);
+        }
+
+        // دالة تثبيت PWA
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function(choiceResult) {
+                    if (choiceResult.outcome === 'accepted') {
+                        showAlert('شكراً لك! تم تثبيت التطبيق بنجاح', 'success');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+            // إزالة بانر التثبيت
+            const banner = document.querySelector('[style*="position: fixed; bottom: 80px"]');
+            if (banner) {
+                banner.remove();
+            }
+        }
+
+        // معالجة حالة الاتصال
+        window.addEventListener('online', function() {
+            showAlert('تم استعادة الاتصال بالإنترنت', 'success');
+        });
+
+        window.addEventListener('offline', function() {
+            showAlert('لا يوجد اتصال بالإنترنت - التطبيق يعمل في وضع عدم الاتصال', 'warning');
+        });
+
+        // إضافة متغير global للحالة
+        window.geniusPlatform = {
+            version: '2.0',
+            isOnline: navigator.onLine,
+            isPWA: window.matchMedia('(display-mode: standalone)').matches
+        };
+    </script>
+</body>
+</html>
